@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script type="module" src="auth.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff - 3MatesCraft</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background:#020617;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* PARTICLES */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+/* NAV */
+.nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+}
+
+.nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+  position:relative;
+}
+
+.nav a:hover{
+  color:#22c55e;
+  text-shadow:0 0 10px #22c55e;
+}
+
+.nav a::after{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:2px;
+  left:0;
+  bottom:-5px;
+  background:#22c55e;
+  transition:0.3s;
+}
+
+.nav a:hover::after{
+  width:100%;
+}
+
+/* HAMBURGER */
+.menu-icon{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+  position:absolute;
+  left:20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav{
+    justify-content:flex-start;
+  }
+
+  .menu-icon{
+    display:block;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:100%;
+    background:rgba(0,0,0,0.9);
+    flex-direction:column;
+    display:none;
+    text-align:center;
+    padding:20px 0;
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+}
+
+/* CONTAINER */
+.container{
+  margin-top:100px;
+  text-align:center;
+  padding:20px;
+}
+
+/* ANIMATION */
+@keyframes riseFade{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.fade{
+  opacity:0;
+  animation:riseFade 1s ease forwards;
+}
+
+.fade.delay1{animation-delay:0.2s;}
+.fade.delay2{animation-delay:0.4s;}
+.fade.delay3{animation-delay:0.6s;}
+
+/* CARDS */
+.cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:20px;
+}
+
+.card{
+  background:rgba(15,23,42,0.7);
+  padding:20px;
+  border-radius:15px;
+  width:260px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 25px #22c55e;
+}
+
+/* ROLE COLORS */
+.owner{
+  color:#22c55e;
+  font-weight:600;
+}
+
+.admin{
+  color:#3b82f6;
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  margin-top:50px;
+  text-align:center;
+  color:gray;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<div class="nav fade">
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="store.html">Store</a>
+    <a href="staff.html">Staff</a>
+    <a href="media.html">Media</a>
+    <a href="vote.html">Vote</a>
+    <a href="rules.html">Rules</a>
+    <a href="about.html">About</a>
+    <a href="events.html">Events</a>
+    <a href="apply.html">Apply</a>
+  </div>
+
+  <button onclick="logout()" style="position:absolute;right:20px;padding:6px 12px;background:#22c55e;border:none;border-radius:6px;cursor:pointer;color:black;">
+    Logout
+  </button>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+<h1 class="fade">👑 Staff Team</h1>
+
+<h2 class="fade delay1">Owners</h2>
+
+<div class="cards fade delay2">
+  <div class="card">
+    <h3 class="owner">Zeno</h3>
+    <p>Owner</p>
+  </div>
+
+  <div class="card">
+    <h3 class="owner">AxDontyxYT007</h3>
+    <p>Owner</p>
+  </div>
+
+  <div class="card">
+    <h3 class="owner">Not_ShadowX14</h3>
+    <p>Owner</p>
+  </div>
+</div>
+
+<h2 class="fade delay2" style="margin-top:40px;">Admins</h2>
+
+<div class="cards fade delay3">
+  <div class="card">
+    <h3 class="admin">G4merOdd</h3>
+    <p>Admin</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+© 2026 3MatesCraft
+</footer>
+
+<script>
+// HAMBURGER
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+// PARTICLES
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+let w,h;
+
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*w,
+y:Math.random()*h,
+r:Math.random()*2,
+speed:Math.random()*0.5+0.2
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,w,h);
+
+particles.forEach(p=>{
+p.y+=p.speed;
+if(p.y>h)p.y=0;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#22c55e";
+ctx.fill();
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
